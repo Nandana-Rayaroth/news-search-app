@@ -5,20 +5,20 @@ import SearchComponent from "./SearchComponent";
 
 const API_KEY = import.meta.env.VITE_API_KEY;
 
-type Article = {
+export type Article = {
   source: {
-    id: string | null;
-    name: string | null;
+    id?: string;
+    name?: string;
   };
-  author: string | null;
-  title: string;
-  description: string;
-  url: string | undefined;
-  urlToImage: string | null;
-  publishedAt: string | null;
-  content: string | null;
+  author?: string;
+  title?: string;
+  description?: string;
+  url?: string;
+  publishedAt?: string;
+  content?: string;
+  
 };
-type ApiResponse = {
+ type ApiResponse = {
     status: string,
     totalResults: number,
     articles: Article[]
@@ -58,7 +58,7 @@ export default function FetchComponent() {
   return (
     <div>
         <SearchComponent onSearch={fetchNews} />
-        {isLoading && <h1 className="text-center font-bold text-2xl m-4 text-blue-500">Loading... </h1>}
+        {isLoading && <h1 className="text-center font font-bold text-2xl m-4 text-blue-500">Loading... </h1>}
       {(!isLoading && news.length === 0) ? (
         <h1 className="text-center text-red-500 font-bold text-2xl m-4">News not found</h1>
       ): (

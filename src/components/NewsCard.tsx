@@ -1,19 +1,10 @@
-type Article = {
-  source: {
-    id: string | null;
-    name: string | null;
-  };
-  author: string | null;
-  title: string;
-  description: string;
-  url: string | undefined;
-  urlToImage: string | null;
-  publishedAt: string | null;
-  content: string | null;
-};
+import type { Article} from "./FetchComponent";
+
 type Props = {
-    newsItems: Article[]
-}
+  newsItems: Article[];
+};
+
+
 export default function NewsCard({newsItems} : Props) {
   return (
     <ul className="grid xl:grid-cols-3 gap-4 lg:grid-cols-2 md:grid-cols-1">
